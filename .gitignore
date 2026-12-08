@@ -1,0 +1,16 @@
+# Systeme
+.DS_Store
+Thumbs.db
+
+# Dependances et builds
+node_modules/
+dist/
+build/
+.cache/
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks
+config.php

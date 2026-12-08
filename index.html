@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>INOVYX TECH — 1er fabricant ivoirien de bornes digitales</title>
+<meta name="description" content="INOVYX TECH conçoit, fabrique et commercialise des bornes digitales Made in Côte d'Ivoire : gestion de file d'attente, émargement, commande, satisfaction client." />
+<link rel="icon" href="image/inovyx_tech.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script>(function(){var t=localStorage.getItem('inovyx-theme');if(t){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body>
+
+<!-- ============ Splash screen (chargement de la vidéo) ============ -->
+<div class="splash" id="splash">
+  <div class="splash-overlay"></div>
+  <div class="splash-content">
+    <img src="image/inovyx_tech.png" alt="INOVYX TECH" class="splash-logo" />
+    <span class="brand-name splash-brand">INOVYX<span> TECH</span></span>
+    <div class="splash-bar"><div class="splash-bar-fill" id="splashFill"></div></div>
+    <p class="splash-text">Chargement<span class="splash-dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+</div>
+
+<!-- ============ Header ============ -->
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="image/inovyx_tech.png" alt="INOVYX TECH" />
+      <span class="brand-name">INOVYX<span> TECH</span></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#apropos" class="nav-link">À propos</a></li>
+        <li class="nav-item dropdown">
+          <button class="nav-link">Secteurs
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-content">
+            <a href="secteur_assurances.html">Assurances</a>
+            <a href="secteur_evenementiel.html">Événementiel</a>
+            <a href="secteur_restauration.html">Restauration</a>
+            <a href="secteur_sante.html">Santé</a>
+            <a href="secteur_transport.html">Transport</a>
+            <a href="secteur_collectivite.html">Collectivité</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#references" class="nav-link">Références</a></li>
+        <li class="nav-item dropdown">
+          <button class="nav-link">Bornes
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-content">
+            <a href="https://chapflow.inovyx.net/" target="_blank" rel="noopener">Gestion de file d'attente</a>
+            <a href="https://digitalyx.inovyx.net/" target="_blank" rel="noopener">Borne d'émargement</a>
+            <a href="https://restoplus.inovyx.net/" target="_blank" rel="noopener">Borne de commande</a>
+            <a href="https://brandway.ci/" target="_blank" rel="noopener">Satisfaction clientèle</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
+        <li class="nav-item nav-cta-item"><a href="devis.html" class="btn btn-primary nav-cta">Demander un devis</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Changer de thème">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="devis.html" class="btn btn-primary">Demander un devis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero (vidéo en fond, centré, animé) ============ -->
+<section class="hero hero--video">
+  <div class="hero-video">
+    <iframe id="promoVideo" src="https://www.youtube-nocookie.com/embed/-KqnZuMLR-E?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=-KqnZuMLR-E&amp;controls=0&amp;showinfo=0&amp;modestbranding=1&amp;rel=0&amp;playsinline=1&amp;disablekb=1&amp;iv_load_policy=3&amp;fs=0" title="INOVYX TECH" allow="autoplay; encrypted-media" frameborder="0"></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-centered">
+      <span class="hero-badge anim anim-1"><span class="pulse"></span>100% conçu &amp; fabriqué en Côte d'Ivoire</span>
+      <h1 class="anim anim-2">Le 1<sup>er</sup> fabricant ivoirien<br />de <span class="text-grad text-grad-anim">bornes digitales</span></h1>
+      <p class="hero-lead anim anim-3">&nbsp;</p>
+      <div class="hero-actions anim anim-4">
+        <a href="#services" class="btn btn-primary btn-lg">Découvrir nos solutions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="devis.html" class="btn btn-ghost btn-lg">Demander un devis</a>
+      </div>
+      <div class="hero-stats anim anim-5">
+        <div><div class="stat-num text-grad">1<sup>er</sup></div><div class="stat-label">Fabricant ivoirien</div></div>
+        <div><div class="stat-num text-grad">5</div><div class="stat-label">Solutions métiers</div></div>
+        <div><div class="stat-num text-grad">100+</div><div class="stat-label">Sites équipés</div></div>
+        <div><div class="stat-num text-grad">6</div><div class="stat-label">Secteurs couverts</div></div>
+      </div>
+    </div>
+  </div>
+  <a href="#showcase" class="scroll-hint" aria-label="Défiler">
+    <span>Découvrir</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</section>
+
+<!-- ============ Showcase (image + texte sur le côté) ============ -->
+<section class="section showcase" id="showcase">
+  <div class="container showcase-grid">
+    <div class="hero-visual reveal">
+      <div class="hv-main"><img src="image/borne_10_pouces.jpg" alt="Borne digitale INOVYX" loading="eager" /></div>
+      <div class="hv-float"><img src="image/image_chapflow_clientPortBouet_Six.jpg" alt="Borne ChapFlow en service" /></div>
+      <div class="hv-chip">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><b>Made in CI</b><small>Savoir-faire local</small></span>
+      </div>
+    </div>
+    <div class="showcase-text reveal">
+      <span class="eyebrow">Nos bornes</span>
+      <h2>Conçues, développées et fabriquées <span class="text-grad">en Côte d'Ivoire</span></h2>
+      <p>Des bornes interactives robustes et élégantes, pensées pour le marché ivoirien et africain. Du 10 au 24 pouces, chaque borne s'adapte à vos usages : accueil, paiement, émargement, satisfaction.</p>
+      <ul class="check-list">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Matériel conçu et assemblé localement</strong></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Interfaces tactiles intuitives et personnalisables</strong></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Maintenance et support technique 24h/24</strong></span></li>
+      </ul>
+      <a href="#bornes" class="btn btn-primary">Découvrir la gamme
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Strip ============ -->
+<section class="strip">
+  <div class="container strip-inner">
+    <div>
+      <h3>Vos solutions en un clic</h3>
+      <p>Optez pour nos solutions afin de faire croître vos activités.</p>
+    </div>
+    <a href="devis.html" class="btn btn-light btn-lg">Commander maintenant
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ À propos ============ -->
+<section class="section" id="apropos">
+  <div class="container about-grid">
+    <div class="carousel reveal">
+      <div class="carousel-track">
+        <div class="carousel-slide active"><img src="image/image_restoplus_two.png" alt="Borne Resto+" /></div>
+        <div class="carousel-slide"><img src="image/image_restoplus_one.png" alt="Borne de commande Resto+" /></div>
+        <div class="carousel-slide"><img src="image/image_chapflow_clientPortBouet_Six.jpg" alt="ChapFlow à la Mairie de Port-Bouët" /></div>
+        <div class="carousel-slide"><img src="image/image_chapflow_true.jpg" alt="Gestion de file d'attente ChapFlow" /></div>
+        <div class="carousel-slide"><img src="image/image_digitalyx_true.jpg" alt="Borne d'émargement Digitalyx" /></div>
+        <div class="carousel-slide"><img src="image/image_digitalyx_five.jpg" alt="Émargement événementiel Digitalyx" /></div>
+      </div>
+      <button class="carousel-btn prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="carousel-btn next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <div class="carousel-dots"></div>
+    </div>
+
+    <div class="about-content reveal">
+      <span class="eyebrow">À propos</span>
+      <h2>Un savoir-faire technologique <span class="text-grad">100% ivoirien</span></h2>
+      <p>INOVYX est une entreprise technologique ivoirienne spécialisée dans la conception, la fabrication et la commercialisation de bornes digitales. Nous sommes fiers de promouvoir un savoir-faire local tout en répondant aux besoins spécifiques du marché ivoirien et africain.</p>
+      <p>L'innovation réside dans la polyvalence et l'adaptabilité de nos bornes : gestion optimale des files d'attente, enquêtes de satisfaction, prise de rendez-vous, et bien plus encore.</p>
+      <div class="about-badges">
+        <span class="about-badge">✓ Conception locale</span>
+        <span class="about-badge">✓ Fabrication en CI</span>
+        <span class="about-badge">✓ Support 24h/24</span>
+      </div>
+      <a href="#services" class="btn btn-primary">En savoir plus</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Services ============ -->
+<section class="section" id="services" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nos services</span>
+      <h2 class="section-title">Une gamme conçue pour transformer<br />votre expérience digitale</h2>
+    </div>
+    <div class="grid-services">
+      <article class="service-card reveal">
+        <div class="sc-img"><img src="image/image_digitalyx_five.jpg" alt="Borne d'émargement Digitalyx" /></div>
+        <div class="sc-body">
+          <span class="sc-tag">Digitalyx</span>
+          <h3>Borne d'émargement</h3>
+          <p>Une solution complète de gestion des événements via nos bornes intelligentes. Fini les papiers, place au numérique.</p>
+          <a href="https://digitalyx.inovyx.net/" target="_blank" rel="noopener" class="sc-link">En savoir plus
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="sc-img"><img src="image/image_chapflow.jpg" alt="Gestion de file d'attente ChapFlow" /></div>
+        <div class="sc-body">
+          <span class="sc-tag">ChapFlow</span>
+          <h3>Gestion de file d'attente</h3>
+          <p>ChapFlow optimise la gestion des files d'attente avec un système intelligent. Réduisez les temps d'attente et améliorez la satisfaction client.</p>
+          <a href="https://chapflow.inovyx.net/" target="_blank" rel="noopener" class="sc-link">En savoir plus
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="sc-img"><img src="image/image_borne_24_pouces.png" alt="Borne de commande Resto+" /></div>
+        <div class="sc-body">
+          <span class="sc-tag">Resto+</span>
+          <h3>Borne de commande</h3>
+          <p>Resto+ révolutionne l'expérience en restauration avec ses bornes de commande autonomes. Augmentez votre chiffre d'affaires tout en réduisant les coûts.</p>
+          <a href="https://restoplus.inovyx.net/" target="_blank" rel="noopener" class="sc-link">En savoir plus
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="sc-img"><img src="image/borne_Lonaci.jpg" alt="Borne de satisfaction Brandway" /></div>
+        <div class="sc-body">
+          <span class="sc-tag">Brandway</span>
+          <h3>Satisfaction clientèle</h3>
+          <p>Brandway offre une solution complète d'étude et de sondages en Côte d'Ivoire. Transformez l'expérience client grâce à des contenus dynamiques et mesurables.</p>
+          <a href="https://brandway.ci/" target="_blank" rel="noopener" class="sc-link">En savoir plus
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Bornes ============ -->
+<section class="section" id="bornes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nos bornes</span>
+      <h2 class="section-title">Des bornes digitales<br />Made in Côte d'Ivoire</h2>
+    </div>
+    <div class="grid-bornes">
+      <div class="borne-card reveal">
+        <span class="borne-badge">10"</span>
+        <div class="borne-img"><img src="image/borne_10_pouces.jpg" alt="KIOSK 10 — Borne digitale 10 pouces" /></div>
+        <div class="borne-body">
+          <div><h3>KIOSK 10</h3><span class="sub">Borne digitale 10 pouces</span></div>
+          <a href="devis.html" class="btn btn-ghost">Commander</a>
+        </div>
+      </div>
+      <div class="borne-card reveal">
+        <span class="borne-badge">16"</span>
+        <div class="borne-img"><img src="image/image_chapflow.jpg" alt="KIOSK 16 — Borne digitale 16 pouces" /></div>
+        <div class="borne-body">
+          <div><h3>KIOSK 16</h3><span class="sub">Borne digitale 16 pouces</span></div>
+          <a href="devis.html" class="btn btn-ghost">Commander</a>
+        </div>
+      </div>
+      <div class="borne-card reveal">
+        <span class="borne-badge">24"</span>
+        <div class="borne-img"><img src="image/image_borne_24_pouces.png" alt="KIOSK 24 — Borne digitale 24 pouces" /></div>
+        <div class="borne-body">
+          <div><h3>KIOSK 24</h3><span class="sub">Borne digitale 24 pouces</span></div>
+          <a href="devis.html" class="btn btn-ghost">Commander</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Clients ============ -->
+<section class="section clients" id="references">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Références</span>
+      <h2 class="section-title">Ils nous font confiance</h2>
+      <p>Découvrez quelques-uns de nos clients satisfaits.</p>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <img src="image/archipel.jpeg" alt="Archipel" />
+      <img src="image/minister_fonction_publique.jpg" alt="Ministère de la Fonction Publique" />
+      <img src="image/motorland.png" alt="Motorland" />
+      <img src="image/mairie_port_bouet.jpg" alt="Mairie de Port-Bouët" />
+      <img src="image/yadec.png" alt="Yadec" />
+      <img src="image/archipel.jpeg" alt="Archipel" />
+      <img src="image/minister_fonction_publique.jpg" alt="Ministère de la Fonction Publique" />
+      <img src="image/motorland.png" alt="Motorland" />
+      <img src="image/mairie_port_bouet.jpg" alt="Mairie de Port-Bouët" />
+      <img src="image/yadec.png" alt="Yadec" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ Project CTA ============ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-inner">
+        <h2>Avez-vous un projet ?</h2>
+        <p>Discutons de votre projet et trouvons la solution adaptée à vos besoins.</p>
+        <a href="devis.html" class="btn btn-light btn-lg">Commander dès maintenant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Témoignages ============ -->
+<section class="section" id="temoignages" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Témoignages</span>
+      <h2 class="section-title">Ce que disent nos clients</h2>
+    </div>
+    <div class="grid-testimonials">
+      <div class="testimonial reveal">
+        <div class="quote">&ldquo;</div>
+        <p>L'utilisation des bornes d'émargement INOVYX TECH lors de l'événement SIFIA a été un véritable succès. Elles ont simplifié l'accueil et le suivi des participants avec efficacité.</p>
+        <div class="stars">★★★★★</div>
+        <div class="t-author"><span class="t-avatar">TE</span><div><h4>Teki Jean Marc EKRESSIN</h4><span>Directeur Général, ARCHIPEL</span></div></div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="quote">&ldquo;</div>
+        <p>En tant que sous-directeur, je peux affirmer que ChapFlow a transformé notre gestion des flux d'accueil. La solution a réduit de 40% le temps d'attente des administrés et modernisé l'image de notre institution.</p>
+        <div class="stars">★★★★★</div>
+        <div class="t-author"><span class="t-avatar">UB</span><div><h4>Urbain BLE</h4><span>Sous-directeur SI, Mairie de Port-Bouët</span></div></div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="quote">&ldquo;</div>
+        <p>La solution ChapFlow a révolutionné notre mairie. Les administrés attendent moins longtemps et notre image s'est modernisée. L'équipe technique était très professionnelle lors de l'installation.</p>
+        <div class="stars">★★★★★</div>
+        <div class="t-author"><span class="t-avatar">LC</span><div><h4>Lamine COULIBALY</h4><span>Responsable des projets, Mairie de Port-Bouët</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Partner CTA ============ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal" style="background:linear-gradient(135deg,#022c5b 0%,#014a78 60%,#0187cf 100%)">
+      <div class="cta-inner">
+        <h2>Devenez partenaire INOVYX</h2>
+        <p>Discutons ensemble de votre projet, trouvons la formule adaptée à vos besoins, et développons des solutions performantes.</p>
+        <a href="partenaire.html" class="btn btn-light btn-lg">Rejoignez-nous dès maintenant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Questions fréquemment posées</h2>
+      <p>Trouvez rapidement des réponses à vos interrogations.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Qui est INOVYX TECH ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">INOVYX est une entreprise technologique ivoirienne spécialisée dans la <strong>conception</strong>, la <strong>fabrication</strong> et la <strong>commercialisation</strong> de bornes digitales. Nous promouvons un savoir-faire local tout en répondant aux besoins du marché ivoirien et africain.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Quels services proposez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner"><strong>ChapFlow</strong> — Gestion de files d'attente<br /><strong>Digitalyx</strong> — Bornes d'émargement événementiel<br /><strong>Brandway</strong> — Études et sondages<br /><strong>Resto+</strong> — Bornes de commande pour la restauration<br /><strong>Tikemood</strong> — Tickets nouvelle génération &amp; billetterie en ligne</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Comment vous contacter ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Via le formulaire de contact sur notre site ou par e-mail à <strong>info@inovyx.net</strong> pour toute information complémentaire.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Comment garantissez-vous la sécurité de mes données ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Nous appliquons les standards les plus stricts : chiffrement des données, hébergement sécurisé, contrôles d'accès, audits réguliers. Nos bornes intègrent des modules de sécurité physique et logicielle, avec option de stockage local des données sensibles.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Où êtes-vous situés ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">À Abidjan — Côte d'Ivoire, précisément à la Riviera Palmeraie, non loin de Quick Market.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">En quoi consiste l'innovation derrière vos produits ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">L'innovation réside dans la polyvalence et l'adaptabilité de nos bornes : gestion de files d'attente, enquêtes de satisfaction, accueil événementiel, prise de rendez-vous, et plus encore. Elles intègrent des technologies tactiles avancées et des interfaces conviviales adaptées aux besoins locaux et africains.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><img src="image/inovyx_tech.png" alt="INOVYX TECH" /><span class="brand-name">INOVYX<span> TECH</span></span></a>
+        <p>1<sup>er</sup> fabricant ivoirien de bornes digitales. Votre partenaire en transformation numérique.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/2250586724763" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.512 5.26l-.999 3.648 3.776-.99zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+          <a href="mailto:info@inovyx.net" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="https://chapflow.inovyx.net/" target="_blank" rel="noopener">ChapFlow</a></li>
+          <li><a href="https://digitalyx.inovyx.net/" target="_blank" rel="noopener">Digitalyx</a></li>
+          <li><a href="https://restoplus.inovyx.net/" target="_blank" rel="noopener">Resto+</a></li>
+          <li><a href="https://brandway.ci/" target="_blank" rel="noopener">Brandway</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Secteurs</h4>
+        <ul>
+          <li><a href="secteur_assurances.html">Assurances</a></li>
+          <li><a href="secteur_sante.html">Santé</a></li>
+          <li><a href="secteur_transport.html">Transport</a></li>
+          <li><a href="secteur_collectivite.html">Collectivité</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+225 27 22 36 5913<br />+225 05 86 72 47 63</span></div>
+        <div class="footer-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:info@inovyx.net">info@inovyx.net</a></div>
+        <div class="footer-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Riviera Palmeraie, Cocody — Abidjan, Côte d'Ivoire</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright © INOVYX TECH — <span id="year">2025</span>. Tous droits réservés.</span>
+      <span>Made with ♥ in Côte d'Ivoire</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2250586724763" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.512 5.26l-.999 3.648 3.776-.99zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="Remonter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

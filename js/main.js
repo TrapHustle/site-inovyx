@@ -1,0 +1,202 @@
+/* =====================================================================
+   INOVYX TECH — Scripts partagés
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---- Splash : durée fixe de 3 secondes ---- */
+  (function () {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    var fill = document.getElementById('splashFill');
+    var DURATION = 3000;       // durée du splash (ms)
+
+    document.body.style.overflow = 'hidden';   // bloque le scroll pendant le splash
+
+    // la barre se remplit progressivement sur toute la durée
+    if (fill) {
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      void fill.offsetWidth;                    // force le reflow pour relancer la transition
+      fill.style.transition = 'width ' + DURATION + 'ms linear';
+      fill.style.width = '100%';
+    }
+
+    setTimeout(function () {
+      splash.classList.add('hide');
+      document.body.style.overflow = '';
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 700);
+    }, DURATION);
+  })();
+
+  /* ---- Thème clair / sombre ---- */
+  var root = document.documentElement;
+  function applyTheme(t) { root.setAttribute('data-theme', t); }
+  var saved = localStorage.getItem('inovyx-theme');
+  if (saved) {
+    applyTheme(saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    applyTheme('light');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.theme-toggle');
+    if (!t) return;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('inovyx-theme', next);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+    var header = document.querySelector('header');
+
+    /* ---- Header intelligent : caché en haut (vidéo dégagée),
+            apparaît quand on remonte, se cache quand on descend ---- */
+    if (header) {
+      var hasVideoHero = !!document.querySelector('.hero--video');
+      var lastY = window.scrollY;
+      var ticking = false;
+      // État initial : caché au-dessus de la vidéo, visible sur les autres pages
+      if (!hasVideoHero) header.classList.add('header--show');
+      var updateHeader = function () {
+        var y = window.scrollY;
+        var navEl = document.getElementById('navMenu');
+        if (navEl && navEl.classList.contains('active')) { header.classList.add('header--show'); lastY = y; ticking = false; return; }
+        if (y < lastY - 3) {
+          // on remonte → le menu apparaît et reste visible (même tout en haut)
+          header.classList.add('header--show');
+        } else if (y > lastY + 3) {
+          // on descend → on cache pour dégager la vidéo / le contenu
+          header.classList.remove('header--show');
+        }
+        lastY = y;
+        ticking = false;
+      };
+      updateHeader();
+      window.addEventListener('scroll', function () {
+        if (!ticking) { window.requestAnimationFrame(updateHeader); ticking = true; }
+      }, { passive: true });
+    }
+
+    /* ---- Menu mobile ---- */
+    var toggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('navMenu');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        toggle.classList.toggle('active');
+        nav.classList.toggle('active');
+        if (nav.classList.contains('active') && header) header.classList.add('header--show');
+      });
+      nav.querySelectorAll('a[href]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (!a.closest('.dropdown') || a.getAttribute('href') !== '#') {
+            toggle.classList.remove('active');
+            nav.classList.remove('active');
+          }
+        });
+      });
+    }
+
+    /* ---- Dropdowns (clic = mobile / accessibilité) ---- */
+    document.querySelectorAll('.dropdown > .nav-link').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var dd = btn.parentElement;
+        var wasOpen = dd.classList.contains('open');
+        document.querySelectorAll('.dropdown.open').forEach(function (o) { o.classList.remove('open'); });
+        if (!wasOpen) dd.classList.add('open');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown.open').forEach(function (o) { o.classList.remove('open'); });
+      }
+    });
+
+    /* ---- Révélation au scroll ---- */
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var sibs = Array.prototype.indexOf.call(en.target.parentElement.children, en.target);
+          en.target.style.transitionDelay = (en.target.dataset.delay || (sibs % 4) * 80) + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    /* ---- Carrousel "À propos" ---- */
+    document.querySelectorAll('.carousel').forEach(function (car) {
+      var slides = car.querySelectorAll('.carousel-slide');
+      var dotsWrap = car.querySelector('.carousel-dots');
+      var i = 0, timer;
+      if (!slides.length) return;
+      slides.forEach(function (_, idx) {
+        if (dotsWrap) {
+          var b = document.createElement('button');
+          if (idx === 0) b.className = 'active';
+          b.addEventListener('click', function () { go(idx); reset(); });
+          dotsWrap.appendChild(b);
+        }
+      });
+      var dots = dotsWrap ? dotsWrap.querySelectorAll('button') : [];
+      function go(n) {
+        slides[i].classList.remove('active');
+        if (dots[i]) dots[i].classList.remove('active');
+        i = (n + slides.length) % slides.length;
+        slides[i].classList.add('active');
+        if (dots[i]) dots[i].classList.add('active');
+      }
+      function reset() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 4500); }
+      var prev = car.querySelector('.carousel-btn.prev');
+      var next = car.querySelector('.carousel-btn.next');
+      if (prev) prev.addEventListener('click', function () { go(i - 1); reset(); });
+      if (next) next.addEventListener('click', function () { go(i + 1); reset(); });
+      reset();
+    });
+
+    /* ---- Accordéon FAQ ---- */
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+      q.addEventListener('click', function () {
+        var item = q.parentElement;
+        var ans = item.querySelector('.faq-a');
+        var open = item.classList.contains('open');
+        item.classList.toggle('open');
+        ans.style.maxHeight = open ? null : ans.scrollHeight + 'px';
+      });
+    });
+
+    /* ---- Bouton remonter ---- */
+    var toTop = document.getElementById('toTop');
+    if (toTop) {
+      window.addEventListener('scroll', function () {
+        toTop.classList.toggle('show', window.scrollY > 600);
+      }, { passive: true });
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
+
+    /* ---- Année du footer ---- */
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+
+    /* ---- "Autre pays" : afficher le champ libre ---- */
+    var paysSel = document.getElementById('pays');
+    var autrePays = document.getElementById('autrePaysField');
+    if (paysSel && autrePays) {
+      paysSel.addEventListener('change', function () {
+        autrePays.style.display = paysSel.value === 'Autre' ? 'flex' : 'none';
+      });
+    }
+
+    /* ---- Soumission de formulaire (démo, sans backend) ---- */
+    document.querySelectorAll('form[data-demo]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = form.querySelector('.form-success');
+        if (ok) { ok.classList.add('show'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        form.reset();
+      });
+    });
+  });
+})();
