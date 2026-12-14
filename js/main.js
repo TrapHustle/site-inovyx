@@ -1,5 +1,5 @@
 /* =====================================================================
-   INOVYX TECH — Scripts partagés
+   INOVYX TECH : scripts partagés
    ===================================================================== */
 (function () {
   'use strict';
@@ -163,6 +163,7 @@
         var ans = item.querySelector('.faq-a');
         var open = item.classList.contains('open');
         item.classList.toggle('open');
+        q.setAttribute('aria-expanded', open ? 'false' : 'true');
         ans.style.maxHeight = open ? null : ans.scrollHeight + 'px';
       });
     });
@@ -189,6 +190,34 @@
       });
     }
 
+    /* ---- Devis & contact : champs selon l'objet de la demande ---- */
+    var objet = document.getElementById('objet');
+    if (objet) {
+      var majChamps = function () {
+        document.querySelectorAll('[data-objet]').forEach(function (f) {
+          var visible = f.getAttribute('data-objet').split(' ').indexOf(objet.value) !== -1;
+          f.hidden = !visible;
+          // un champ masqué ne doit ni bloquer l'envoi ni être transmis
+          f.querySelectorAll('input, select, textarea').forEach(function (c) { c.disabled = !visible; });
+        });
+      };
+      objet.addEventListener('change', majChamps);
+
+      /* Pré-remplissage depuis l'adresse : devis.html?objet=partenariat&borne=KIOSK%2024&solution=ChapFlow */
+      var params = new URLSearchParams(window.location.search);
+      var choisir = function (select, valeur) {
+        if (!select || !valeur) return;
+        Array.prototype.forEach.call(select.options, function (o) {
+          if ((o.value || o.text) === valeur) select.value = o.value || o.text;
+        });
+      };
+      choisir(objet, params.get('objet'));
+      choisir(document.getElementById('modele'), params.get('borne'));
+      choisir(document.getElementById('solution'), params.get('solution'));
+      if ((params.get('borne') || params.get('solution')) && !params.get('objet')) objet.value = 'devis';
+      majChamps();
+    }
+
     /* ---- Soumission de formulaire (démo, sans backend) ---- */
     document.querySelectorAll('form[data-demo]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
@@ -196,6 +225,7 @@
         var ok = form.querySelector('.form-success');
         if (ok) { ok.classList.add('show'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         form.reset();
+        if (objet) objet.dispatchEvent(new Event('change'));
       });
     });
   });
