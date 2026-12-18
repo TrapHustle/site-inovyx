@@ -826,7 +826,7 @@ a.feature:hover .sc-link svg { transform: translateX(4px); }
 .section-foot { text-align: center; margin-top: 44px; }
 
 /* Logos clients */
-.logo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .logo-tile { aspect-ratio: 3 / 2; display: grid; place-items: center; background: #fff; border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 18px; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
 .logo-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .logo-tile img { max-height: 70px; width: auto; object-fit: contain; }
