@@ -4,12 +4,13 @@
 (function () {
   'use strict';
 
-  /* ---- Splash : durée fixe de 3 secondes ---- */
+  /* ---- Splash : court, une seule fois par session ---- */
   (function () {
     var splash = document.getElementById('splash');
     if (!splash) return;
     var fill = document.getElementById('splashFill');
-    var DURATION = 3000;       // durée du splash (ms)
+    var DURATION = 800;        // durée du splash (ms)
+    try { if (sessionStorage.getItem('inovyx-splash')) { splash.parentNode.removeChild(splash); return; } sessionStorage.setItem('inovyx-splash', '1'); } catch (e) {}
 
     document.body.style.overflow = 'hidden';   // bloque le scroll pendant le splash
 
@@ -27,6 +28,15 @@
       document.body.style.overflow = '';
       setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 700);
     }, DURATION);
+  })();
+
+  /* ---- Vidéo YouTube : chargée après le reste de la page ---- */
+  (function () {
+    var f = document.getElementById('promoVideo');
+    if (!f || !f.getAttribute('data-src')) return;
+    function go() { f.src = f.getAttribute('data-src'); }
+    if (document.readyState === 'complete') setTimeout(go, 300);
+    else window.addEventListener('load', function () { setTimeout(go, 300); });
   })();
 
   /* ---- Thème clair / sombre ---- */
