@@ -927,3 +927,4 @@ a.contact-card:hover { border-color: var(--accent); transform: translateY(-3px);
 .carousel-slide.fit { position: absolute; }
 .carousel-slide.fit::before, .row-media.fit::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(16px) brightness(0.85); }
 .carousel-slide.fit img, .row-media.fit img { position: relative; object-fit: contain; }
+.no-splash .splash { display: none !important; }

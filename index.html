@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <script>(function(){var t=localStorage.getItem('inovyx-theme');if(t){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>try{if(sessionStorage.getItem('inovyx-splash'))document.documentElement.classList.add('no-splash');}catch(e){}</script>
 </head>
 <body>
 
@@ -211,7 +212,7 @@
       </a>
       <a href="bornes.html#kiosk-24" class="borne-card reveal">
         <span class="borne-badge">24"</span>
-        <div class="borne-img fit" style="--bg:url(image/kiosk24.jpg)"><img src="image/kiosk24.jpg" alt="KIOSK 24, borne digitale 24 pouces" loading="lazy" /></div>
+        <div class="borne-img"><img style="object-position:42% center" src="image/kiosk24.jpg" alt="KIOSK 24, borne digitale 24 pouces" loading="lazy" /></div>
         <div class="borne-body">
           <div><h3>KIOSK 24</h3><span class="sub">Format moyen</span></div>
           <span class="btn btn-ghost">Découvrir</span>
@@ -317,6 +318,47 @@
         <h2>Avez-vous un projet ?</h2>
         <p>Discutons de votre projet et trouvons la solution adaptée à vos besoins.</p>
         <a href="devis.html" class="btn btn-light btn-lg">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Questions fréquemment posées</h2>
+      <p>Trouvez rapidement des réponses à vos interrogations.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Qu'est-ce que CityChap ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">CityChap est notre solution d'état civil en libre-service, sur la borne KIOSK P27 : les administrés obtiennent leurs actes de naissance, de mariage, de décès et leur livret de famille en toute autonomie. La précommande est ouverte, avec une disponibilité à partir de février 2027. <a href="solutions.html#citychap" style="color:var(--accent)">Découvrir CityChap</a></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Qui est INOVYX TECH ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">INOVYX est une entreprise technologique ivoirienne spécialisée dans la <strong>conception</strong>, la <strong>fabrication</strong> et la <strong>commercialisation</strong> de bornes digitales. Nous promouvons un savoir-faire local tout en répondant aux besoins du marché ivoirien et africain. <a href="a-propos.html" style="color:var(--accent)">En savoir plus</a></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Quelles solutions proposez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner"><strong>CityChap</strong> : actes d'état civil en libre-service<br /><strong>ChapFlow</strong> : gestion de files d'attente<br /><strong>Digitalyx</strong> : bornes d'émargement événementiel<br /><strong>Resto+</strong> : bornes de commande pour la restauration<br /><strong>Brandway</strong> : études, sondages et satisfaction client<br /><a href="solutions.html" style="color:var(--accent)">Voir nos solutions</a></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Proposez-vous des démonstrations ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Oui, la démonstration est gratuite. Choisissez « Démonstration gratuite » dans le formulaire ci-dessus : nous vous recontactons pour l'organiser.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Comment garantissez-vous la sécurité de mes données ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Nous appliquons les standards les plus stricts : chiffrement des données, hébergement sécurisé, contrôles d'accès, audits réguliers. Nos bornes intègrent des modules de sécurité physique et logicielle, avec option de stockage local des données sensibles.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Où êtes-vous situés ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">À Abidjan, en Côte d'Ivoire, précisément à la Riviera Palmeraie (Cocody), non loin de Quick Market.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">En quoi consiste l'innovation derrière vos produits ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">L'innovation réside dans la polyvalence et l'adaptabilité de nos bornes : gestion de files d'attente, enquêtes de satisfaction, accueil événementiel, état civil en libre-service, et plus encore. Elles intègrent des technologies tactiles avancées et des interfaces conviviales adaptées aux besoins locaux et africains.</div></div>
       </div>
     </div>
   </div>
