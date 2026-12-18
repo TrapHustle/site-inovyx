@@ -2,21 +2,21 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>À propos | INOVYX TECH, 1er fabricant ivoirien de bornes digitales</title>
 <meta name="description" content="INOVYX TECH conçoit, développe, fabrique et commercialise des bornes digitales à Abidjan. Notre histoire, notre mission, notre vision et notre équipe." />
 <link rel="icon" href="image/inovyx_tech.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css?v=20261218b" />
 <script>(function(){var t=localStorage.getItem('inovyx-theme');if(t){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body class="has-fixed-header">
 <header>
   <div class="container header-inner">
     <a href="index.html" class="brand">
-      <img src="image/inovyx_tech.png" alt="INOVYX TECH" />
+      <picture><source media="(max-width:1080px)" srcset="image/inovyx_symbole.png" /><img src="image/inovyx_tech.png" alt="INOVYX TECH" /></picture>
       <span class="brand-name">INOVYX<span> TECH</span></span>
     </a>
 
@@ -28,7 +28,7 @@
         <li class="nav-item"><a href="solutions.html" class="nav-link">Nos solutions</a></li>
         <li class="nav-item"><a href="bornes.html" class="nav-link">Nos bornes</a></li>
         <li class="nav-item dropdown">
-          <button class="nav-link" aria-haspopup="true">Secteurs
+          <button class="nav-link" aria-haspopup="true" aria-expanded="false">Secteurs
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="dropdown-content">
@@ -51,7 +51,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       </button>
       <a href="devis.html" class="btn btn-primary">Devis &amp; contact</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -73,9 +73,9 @@
   <div class="container about-grid">
     <div class="carousel reveal">
       <div class="carousel-track">
-        <div class="carousel-slide active fit" style="--bg:url(image/kiosk-16.jpg)"><img loading="lazy" decoding="async" src="image/kiosk-16.jpg" alt="KIOSK 16, borne digitale 16 pouces" /></div>
+        <div class="carousel-slide active fit fond-kiosk-16"><img loading="lazy" decoding="async" src="image/kiosk-16.jpg" alt="KIOSK 16, borne digitale 16 pouces" /></div>
         <div class="carousel-slide"><img loading="lazy" decoding="async" src="image/kiosk24.jpg" alt="KIOSK 24, borne digitale 24 pouces" /></div>
-        <div class="carousel-slide fit" style="--bg:url(image/kiosk--27.jpeg)"><img loading="lazy" decoding="async" src="image/kiosk--27.jpeg" alt="KIOSK 27, borne digitale 27 pouces" /></div>
+        <div class="carousel-slide fit fond-kiosk-27"><img loading="lazy" decoding="async" src="image/kiosk--27.jpeg" alt="KIOSK 27, borne digitale 27 pouces" /></div>
       </div>
       <button class="carousel-btn prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button class="carousel-btn next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -86,7 +86,7 @@
       <span class="eyebrow">Qui sommes-nous</span>
       <h2>Le 1<sup>er</sup> fabricant ivoirien <span class="text-grad">de bornes digitales</span></h2>
       <p>INOVYX est une entreprise technologique ivoirienne spécialisée dans la conception, la fabrication et la commercialisation de bornes digitales. Nous sommes fiers de promouvoir un savoir-faire local tout en répondant aux besoins spécifiques du marché ivoirien et africain.</p>
-      <p>Nos bornes ne sont pas importées puis rebadgées : elles sont pensées, développées et assemblées ici. Cela nous permet d'adapter le matériel comme le logiciel aux besoins réels de nos clients, et d'intervenir avec nos propres équipes.</p>
+      <p>Nos bornes ne sont pas importées puis rebadgées&nbsp;: elles sont pensées, développées et assemblées ici. Cela nous permet d'adapter le matériel comme le logiciel aux besoins réels de nos clients, et d'intervenir avec nos propres équipes.</p>
       <p>Nos logiciels, ChapFlow, Digitalyx, Resto+, Brandway et CityChap, sont eux aussi écrits par notre équipe à Abidjan.</p>
       <div class="about-badges">
         <span class="about-badge">✓ Conception locale</span>
@@ -108,7 +108,7 @@
       <div class="mv-card reveal">
         <span class="eyebrow">Notre mission</span>
         <h3>Simplifier l'accueil et le service grâce au digital</h3>
-        <p>Mettre à la disposition des entreprises et des institutions des bornes digitales fiables, pensées pour leurs usages réels : accueil, gestion des files d'attente, émargement, commande et mesure de la satisfaction. Moins d'attente pour les usagers, plus de maîtrise pour nos clients.</p>
+        <p>Mettre à la disposition des entreprises et des institutions des bornes digitales fiables, pensées pour leurs usages réels&nbsp;: accueil, gestion des files d'attente, émargement, commande et mesure de la satisfaction. Moins d'attente pour les usagers, plus de maîtrise pour nos clients.</p>
       </div>
       <div class="mv-card mv-accent reveal">
         <span class="eyebrow">Notre vision</span>
@@ -162,7 +162,7 @@
       <div class="reveal"><div class="stat-big">1<sup>er</sup></div><div class="stat-desc">Fabricant ivoirien de bornes digitales</div></div>
       <div class="reveal"><div class="stat-big">5</div><div class="stat-desc">Solutions logicielles</div></div>
       <div class="reveal"><div class="stat-big">100+</div><div class="stat-desc">Sites équipés</div></div>
-      <div class="reveal"><div class="stat-big">6</div><div class="stat-desc">Secteurs couverts</div></div>
+      <div class="reveal"><div class="stat-big">7</div><div class="stat-desc">Secteurs couverts</div></div>
     </div>
   </div>
 </section>
@@ -223,7 +223,7 @@
     <div class="cta-box reveal" style="background:linear-gradient(135deg,#022c5b 0%,#014a78 60%,#0187cf 100%)">
       <div class="cta-inner">
         <h2>Devenez partenaire INOVYX</h2>
-        <p>Revendeur, intégrateur ou apporteur d'affaires : développons ensemble des solutions performantes.</p>
+        <p>Revendeur, intégrateur ou apporteur d'affaires&nbsp;: développons ensemble des solutions performantes.</p>
         <a href="devis.html?objet=partenariat" class="btn btn-light btn-lg">Proposer un partenariat</a>
       </div>
     </div>
@@ -234,7 +234,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><img src="image/inovyx_tech.png" alt="INOVYX TECH" /><span class="brand-name">INOVYX<span> TECH</span></span></a>
+        <a href="index.html" class="brand"><picture><source media="(max-width:1080px)" srcset="image/inovyx_symbole.png" /><img src="image/inovyx_tech.png" alt="INOVYX TECH" /></picture><span class="brand-name">INOVYX<span> TECH</span></span></a>
         <p>1<sup>er</sup> fabricant ivoirien de bornes digitales. Votre partenaire en transformation numérique.</p>
         <div class="footer-social">
           <a href="https://wa.me/2250586724763" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.512 5.26l-.999 3.648 3.776-.99zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
@@ -290,6 +290,6 @@
 <a href="https://wa.me/2250586724763" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.512 5.26l-.999 3.648 3.776-.99zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
 <button class="to-top" id="toTop" aria-label="Remonter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261218b"></script>
 </body>
 </html>
