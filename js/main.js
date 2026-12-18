@@ -228,14 +228,47 @@
       majChamps();
     }
 
-    /* ---- Soumission de formulaire (démo, sans backend) ---- */
-    document.querySelectorAll('form[data-demo]').forEach(function (form) {
+    /* ---- Envoi du formulaire par e-mail (service FormSubmit) ---- */
+    var DESTINATAIRE = 'jonathan.kouame@inovyx.net';
+    var LIBELLES = {
+      OBJET: 'Objet', NOM_AND_PREN_CONT: 'Nom et prénom', entreprise: 'Entreprise', TEL_CONT: 'Téléphone',
+      EMAIL_CONT: 'E-mail', PAYS_CONT: 'Pays', 'autre-pays': 'Pays (précisé)', TYPE_BORNE: 'Solution souhaitée',
+      MODELE_BORNE: 'Modèle de borne', QTE_BORNE: 'Quantité', TYPE_PARTENARIAT: 'Type de partenariat',
+      MESSAGE_COMPLEMENTAIRE: 'Message'
+    };
+    document.querySelectorAll('form[data-envoi]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var ok = form.querySelector('.form-success');
-        if (ok) { ok.classList.add('show'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        form.reset();
-        if (objet) objet.dispatchEvent(new Event('change'));
+        var err = form.querySelector('.form-error');
+        var btn = form.querySelector('button[type="submit"]');
+        if (err) err.classList.remove('show');
+        var data = {};
+        new FormData(form).forEach(function (v, k) {
+          if (String(v).trim() !== '') data[LIBELLES[k] || k] = v;
+        });
+        if (objet) data['Objet'] = objet.options[objet.selectedIndex].text;
+        data['_subject'] = 'Site INOVYX : ' + (data['Objet'] || 'nouvelle demande');
+        data['_replyto'] = data['E-mail'] || '';
+        data['_template'] = 'table';
+        data['_captcha'] = 'false';
+        var libelle = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours...'; }
+        fetch('https://formsubmit.co/ajax/' + DESTINATAIRE, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success !== 'false' && j.success !== false, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error('envoi refusé');
+            if (ok) { ok.classList.add('show'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            form.reset();
+            if (objet) objet.dispatchEvent(new Event('change'));
+          })
+          .catch(function () {
+            if (err) { err.classList.add('show'); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          })
+          .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = libelle; } });
       });
     });
   });

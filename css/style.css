@@ -928,3 +928,6 @@ a.contact-card:hover { border-color: var(--accent); transform: translateY(-3px);
 .carousel-slide.fit::before, .row-media.fit::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(16px) brightness(0.85); }
 .carousel-slide.fit img, .row-media.fit img { position: relative; object-fit: contain; }
 .no-splash .splash { display: none !important; }
+.form-error { display: none; text-align: center; padding: 16px 20px; border-radius: 12px; background: rgba(239,68,68,0.12); color: #dc2626; font-weight: 600; margin-bottom: 20px; }
+.form-error.show { display: block; }
+.form-error a { color: inherit; text-decoration: underline; }
